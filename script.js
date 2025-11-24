@@ -7,10 +7,9 @@ function factorial(n) {
   return resultado;
 }
 function calcular() {
-  const input = document.getElementById("num").value;
-  const numero = Number(input);
-
-  if (!Number.isNaN(numero) && Number.isInteger(numero) && numero >= 0) {
+const input = document.getElementById("num").value;
+  if (/^\d+$/.test(input)) {
+    const numero = Number(input);
     const resultadoFact = factorial(numero);
     document.getElementById("resultado").textContent =
       `El factorial de ${numero} es: ${resultadoFact}`;
